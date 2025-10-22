@@ -130,52 +130,25 @@ function Docs({ lang }) {
 
 function AIChat({ lang }) {
   const t = translations[lang];
-  const [messages, setMessages] = useState([
-    { from: "bot", text: t.aiDesc }
-  ]);
-  const [input, setInput] = useState("");
-
-  const handleSend = () => {
-    if (!input.trim()) return;
-    // Add user message
-    setMessages(prev => [...prev, { from: "user", text: input }]);
-    setInput("");
-    // Simulate bot reply
-    setTimeout(() => {
-      setMessages(prev => [
-        ...prev,
-        { from: "bot", text: "🤖 " + (lang === "hi" ? "सलाह तैयार हो रही है..." : "Advice coming soon...") }
-      ]);
-    }, 800);
-  };
-
   return (
     <div className="page ai-chat">
       <h2>{t.ai}</h2>
-      <div className="chat-box">
-        <div className="messages">
-          {messages.map((m, i) => (
-            <div key={i} className={`msg ${m.from}`}>
-              {m.text}
-            </div>
-          ))}
-        </div>
-        <div className="chat-input">
-          <input
-            type="text"
-            placeholder={lang === "hi" ? "अपना प्रश्न लिखें..." : "Type your question..."}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSend()}
-          />
-          <button onClick={handleSend}>
-            {lang === "hi" ? "भेजें" : "Send"}
-          </button>
-        </div>
+      <p>{t.aiDesc}</p>
+      <div className="iframe-container" style={{ width: "100%", height: "100%", minHeight: "700px" , backgroundColor: "lightgreen"}}>
+        <iframe
+          src="https://www.chatbase.co/chatbot-iframe/va7JJHg-ZM6HihOUZq-j0"
+          width="100%"
+          style={{ height: "100%", minHeight: "700px", border: "none" , backgroundColor: "lightgreen"}}
+          frameBorder="0"
+          title="AI Chatbot"
+        ></iframe>
       </div>
     </div>
   );
 }
+
+
+  
 
 
 function Market({ lang }) {
@@ -188,6 +161,28 @@ function Market({ lang }) {
     { crop: "Cotton", hindi: "कपास", price: "₹5800 / Quintal", change: "+3%", state: "Maharashtra" },
     { crop: "Maize", hindi: "मक्का", price: "₹1900 / Quintal", change: "+1.5%", state: "Karnataka" },
     { crop: "Sugarcane", hindi: "गन्ना", price: "₹320 / Quintal", change: "+0.5%", state: "Uttar Pradesh" },
+    { crop: "Barley", hindi: "जौ", price: "₹2100 / Quintal", change: "-0.8%", state: "Rajasthan" },
+    { crop: "Soybean", hindi: "सोयाबीन", price: "₹4000 / Quintal", change: "+2.2%", state: "Madhya Pradesh" },
+    { crop: "Potato", hindi: "आलू", price: "₹800 / Quintal", change: "-1.2%", state: "West Bengal" },
+    { crop: "Tomato", hindi: "टमाटर", price: "₹1200 / Quintal", change: "+4%", state: "Tamil Nadu" },
+    { crop: "Onion", hindi: "प्याज", price: "₹1500 / Quintal", change: "-0.5%", state: "Gujarat" },
+    { crop: "Groundnut", hindi: "मूंगफली", price: "₹4500 / Quintal", change: "+1.8%", state: "Andhra Pradesh" },
+    { crop: "Lentil", hindi: "मसूर", price: "₹5000 / Quintal", change: "+2.5%", state: "Bihar" },
+    { crop: "Millet", hindi: "बाजरा", price: "₹2300 / Quintal", change: "-1%", state: "Jharkhand" },
+    { crop: "Sugarcane", hindi: "गन्ना", price: "₹330 / Quintal", change: "+0.7%", state: "Tamil Nadu" },
+    { crop: "Wheat", hindi: "गेहूँ", price: "₹2250 / Quintal", change: "+1.5%", state: "Uttar Pradesh" },
+    { crop: "Rice", hindi: "चावल", price: "₹2550 / Quintal", change: "-0.5%", state: "West Bengal" },
+    { crop: "Cotton", hindi: "कपास", price: "₹5900 / Quintal", change: "+2.8%", state: "Telangana" },
+    { crop: "Maize", hindi: "मक्का", price: "₹1950 / Quintal", change: "+1.2%", state: "Andhra Pradesh" },
+    { crop: "Barley", hindi: "जौ", price: "₹2150 / Quintal", change: "-0.6%", state: "Himachal Pradesh" },
+    { crop: "Soybean", hindi: "सोयाबीन", price: "₹4100 / Quintal", change: "+2.0%", state: "Chhattisgarh" },
+    { crop: "Potato", hindi: "आलू", price: "₹820 / Quintal", change: "-1.0%", state: "Punjab" },
+    { crop: "Tomato", hindi: "टमाटर", price: "₹1250 / Quintal", change: "+3.5%", state: "Karnataka" },
+    { crop: "Onion", hindi: "प्याज", price: "₹1520 / Quintal", change: "-0.3%", state: "Maharashtra" },
+    { crop: "Groundnut", hindi: "मूंगफली", price: "₹4600 / Quintal", change: "+1.5%", state: "Gujarat" },
+    { crop: "Lentil", hindi: "मसूर", price: "₹5100 / Quintal", change: "+2.3%", state: "Uttar Pradesh" },
+    { crop: "Millet", hindi: "बाजरा", price: "₹2350 / Quintal", change: "-0.8%", state: "Rajasthan" },
+    
   ];
 
   const [query, setQuery] = useState("");

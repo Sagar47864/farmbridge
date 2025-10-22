@@ -1,7 +1,7 @@
 /* Simple, responsive CSS (no Tailwind) */
 :root {
   --green: #2e7d32;
-  --muted: #f4f7f4;
+  --muted: #effaf3;
 }
 
 * {
@@ -393,6 +393,7 @@ body {
 .scheme-link:hover {
   background: #256428;
 }
+
 
 
 
