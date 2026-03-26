@@ -5,6 +5,7 @@ import Auth from './Auth';
 
 
 
+
 const IMAGES = [
   'https://imgs.search.brave.com/byF8lLX8MK7nQAwfrOMCvhGSBXSk49SJ5lj2QaDd4U4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzEzLzM4LzUxLzEy/LzM2MF9GXzEzMzg1/MTEyMjBfbUVvRmxU/TVJPbzVjUG10bVNs/MGNHUjJ6dUU0eWFK/RnUuanBn',
   'https://imgs.search.brave.com/rBbU82xBWkrDpYtDvHESjuzKz5eOFSiT1H3WMnTtf1U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTA4/MzEzMTU3L3Bob3Rv/L2luZGlhLWZhcm1p/bmcuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPWVJaDVxTHEz/Zm1VSUtmVlZ6ZzFH/Ty1hVTJjVFhDSF82/eWpmMTZ6TVBFSzg9',
@@ -110,12 +111,85 @@ function Home({ lang }) {
   return (
     <main className="main">
       <Slider lang={lang} />
+
+      {/* ✅ ADD THIS */}
+      <TopFarmers />
+
       <section className="cards">
         <Card title={t.docs} desc={t.docsDesc} to="/docs" />
         <Card title={t.ai} desc={t.aiDesc} to="/ai" />
         <Card title={t.market} desc={t.marketDesc} to="/market" />
+        <Card title={t.weather} desc={t.homeDesc} to="/weather" />
       </section>
     </main>
+  );
+}
+
+
+function TopFarmers() {
+  const farmers = [
+    {
+      name: "Joti Devi",
+      location: "Kalimpong, West Bengal",
+      image: "https://organicabiotech.com/wp-content/uploads/2021/10/organic-farming-min.jpg",
+      avatar: "https://media.istockphoto.com/id/2148858499/photo/indian-woman-collecting-a-wheat-india.jpg?s=612x612&w=0&k=20&c=u8S9OLNOLKLsPCvl5cLNGQDvdAFKb_BzmmqMKr8VY5M="
+    },
+    {
+      name: "Madhav",
+      location: "Banjar, Himachal Pradesh",
+      image: "https://images.unsplash.com/photo-1560493676-04071c5f467b",
+      avatar: "https://img.freepik.com/premium-photo/happy-indian-farmer-green-cotton-field_54391-2204.jpg"
+    },
+    {
+      name: "Ramesh",
+      location: "Shimla, Himachal Pradesh",
+      image: "https://www.wbcsd.org/wp-content/uploads/2023/11/Farmers-stand-to-see-increase-crop-yields-and-profits-with-15-25-return-on-investment-by-transitioning-to-regenerative-farming-practices_i1140-1024x576.webp",
+      avatar: "https://randomuser.me/api/portraits/men/65.jpg"
+    },
+    {
+      name: "kamal",
+      location: "Kunihar, Himachal Pradesh",
+      image: "https://images.unsplash.com/photo-1523741543316-beb7fc7023d8",
+      avatar: "https://www.mckinsey.com/~/media/mckinsey/industries/agriculture/our%20insights/indian%20farmers%20optimism%20is%20driving%20interest%20in%20new%20products/mck248245-1536x1536.jpg"
+    },
+    {
+      name: "Harish",
+      location: "Kunihar, Himachal Pradesh",
+      image: "https://images.unsplash.com/photo-1523741543316-beb7fc7023d8",
+      avatar: "https://www.mckinsey.com/~/media/mckinsey/industries/agriculture/our%20insights/indian%20farmers%20optimism%20is%20driving%20interest%20in%20new%20products/mck248245-1536x1536.jpg"
+    },
+    {
+      name: "Prem",
+      location: "Kunihar, Himachal Pradesh",
+      image: "https://images.unsplash.com/photo-1523741543316-beb7fc7023d8",
+      avatar: "https://www.mckinsey.com/~/media/mckinsey/industries/agriculture/our%20insights/indian%20farmers%20optimism%20is%20driving%20interest%20in%20new%20products/mck248245-1536x1536.jpg"
+    }
+  ];
+
+  return (
+    <div className="farmers-section">
+      <p className="subtitle">SEE OUR LATEST</p>
+      <h2>OUR TOP FARMERS</h2>
+
+      <div className="farmers-grid">
+        {farmers.map((f, i) => (
+          <div key={i} className="farmer-card">
+
+            <img src={f.image} alt="" className="farmer-bg" />
+
+            <div className="farmer-avatar">
+              <img src={f.avatar} alt="" />
+            </div>
+
+            <div className="farmer-info">
+              <h3>{f.name}</h3>
+              <p>{f.location}</p>
+            </div>
+
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -484,131 +558,190 @@ function Market({ lang }) {
     </div>
   );
 }
-
-// Crop data with ideal weather thresholds
-
+// ✅ FULL CROPS DATA (no ...)
 const CROPS = [
-  { name: 'Wheat', hindi: 'गेहूँ', minTemp: 5, maxTemp: 25, minRain: 30, maxRain: 100, idealHarvestHumidity: 100 },
-  { name: 'Rice', hindi: 'चावल', minTemp: 20, maxTemp: 35, minRain: 100, maxRain: 500, idealHarvestHumidity: 100 },
-  { name: 'Maize', hindi: 'मक्का', minTemp: 18, maxTemp: 30, minRain: 50, maxRain: 300, idealHarvestHumidity: 65 },
-  { name: 'Cotton', hindi: 'कपास', minTemp: 20, maxTemp: 35, minRain: 50, maxRain: 200, idealHarvestHumidity: 60 },
-  { name: 'Sugarcane', hindi: 'गन्ना', minTemp: 20, maxTemp: 35, minRain: 75, maxRain: 400, idealHarvestHumidity: 70 },
-  { name: 'Barley', hindi: 'जौ', minTemp: 0, maxTemp: 25, minRain: 30, maxRain: 100, idealHarvestHumidity: 60 },
-  { name: 'Sorghum', hindi: 'ज्वार', minTemp: 20, maxTemp: 35, minRain: 40, maxRain: 200, idealHarvestHumidity: 55 },
-  { name: 'Millet', hindi: 'बाजरा', minTemp: 20, maxTemp: 35, minRain: 25, maxRain: 200, idealHarvestHumidity: 50 },
-  { name: 'Gram', hindi: 'चना', minTemp: 10, maxTemp: 30, minRain: 30, maxRain: 100, idealHarvestHumidity: 60 },
-  { name: 'Lentil', hindi: 'मसूर', minTemp: 10, maxTemp: 28, minRain: 40, maxRain: 120, idealHarvestHumidity: 60 },
-  { name: 'Pulses', hindi: 'दालें', minTemp: 15, maxTemp: 30, minRain: 40, maxRain: 150, idealHarvestHumidity: 65 },
-  { name: 'Soybean', hindi: 'सोयाबीन', minTemp: 20, maxTemp: 32, minRain: 50, maxRain: 250, idealHarvestHumidity: 70 },
-  { name: 'Groundnut', hindi: 'मूंगफली', minTemp: 20, maxTemp: 30, minRain: 60, maxRain: 300, idealHarvestHumidity: 70 },
-  { name: 'Potato', hindi: 'आलू', minTemp: 10, maxTemp: 25, minRain: 50, maxRain: 200, idealHarvestHumidity: 80 },
-  { name: 'Tomato', hindi: 'टमाटर', minTemp: 15, maxTemp: 30, minRain: 50, maxRain: 150, idealHarvestHumidity: 70 },
-  { name: 'Onion', hindi: 'प्याज', minTemp: 10, maxTemp: 28, minRain: 40, maxRain: 120, idealHarvestHumidity: 65 },
-  { name: 'Okra', hindi: 'भिन्डी', minTemp: 20, maxTemp: 35, minRain: 50, maxRain: 200, idealHarvestHumidity: 70 },
-  { name: 'Brinjal', hindi: 'बैंगन', minTemp: 20, maxTemp: 32, minRain: 50, maxRain: 200, idealHarvestHumidity: 75 },
-  { name: 'Cabbage', hindi: 'पत्ता गोभी', minTemp: 10, maxTemp: 25, minRain: 50, maxRain: 150, idealHarvestHumidity: 85 },
-  { name: 'Cauliflower', hindi: 'फूलगोभी', minTemp: 10, maxTemp: 25, minRain: 50, maxRain: 150, idealHarvestHumidity: 85 },
-  { name: 'Peas', hindi: 'मटर', minTemp: 10, maxTemp: 25, minRain: 60, maxRain: 200, idealHarvestHumidity: 75 },
-  { name: 'Mustard', hindi: 'सरसों', minTemp: 5, maxTemp: 25, minRain: 30, maxRain: 100, idealHarvestHumidity: 60 },
-  { name: 'Sunflower', hindi: 'सनफ्लावर', minTemp: 20, maxTemp: 32, minRain: 50, maxRain: 200, idealHarvestHumidity: 65 }
+  { name: 'Wheat', hindi: 'गेहूँ', minTemp: 5, maxTemp: 25, idealHarvestHumidity: 100 },
+  { name: 'Rice', hindi: 'चावल', minTemp: 20, maxTemp: 35, idealHarvestHumidity: 100 },
+  { name: 'Maize', hindi: 'मक्का', minTemp: 18, maxTemp: 30, idealHarvestHumidity: 65 },
+  { name: 'Cotton', hindi: 'कपास', minTemp: 20, maxTemp: 35, idealHarvestHumidity: 60 },
+  { name: 'Sugarcane', hindi: 'गन्ना', minTemp: 20, maxTemp: 35, idealHarvestHumidity: 70 },
+  { name: 'Potato', hindi: 'आलू', minTemp: 10, maxTemp: 25, idealHarvestHumidity: 80 },
+  { name: 'Tomato', hindi: 'टमाटर', minTemp: 15, maxTemp: 30, idealHarvestHumidity: 70 },
+  { name: 'Onion', hindi: 'प्याज', minTemp: 10, maxTemp: 28, idealHarvestHumidity: 65 },
 ];
 
-
-// Example translations object
 const sampleTranslations = {
   en: {
     weatherTitle: "Weather & Crop Suggestion",
     enterCity: "Enter city name",
-    suggestion: "Suggested Crops based on today's weather:",
-    noSuggestion: "No crops match today’s weather well."
+    suggestion: "Suggested Crops:",
+    noSuggestion: "No crops match current weather."
   },
   hi: {
     weatherTitle: "मौसम और फसल सुझाव",
     enterCity: "शहर का नाम दर्ज करें",
-    suggestion: "आज के मौसम के अनुसार सुझावित फसलें:",
-    noSuggestion: "आज के मौसम में कोई उचित फसल नहीं मिली।"
+    suggestion: "सुझावित फसलें:",
+    noSuggestion: "कोई उपयुक्त फसल नहीं मिली।"
   }
 };
-
 function WeatherCrop({ lang }) {
   const t = sampleTranslations[lang];
+
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
+  const [forecast, setForecast] = useState([]);
   const [suggested, setSuggested] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const API_KEY = "6f942fb5337e646ce9bce228884815a9"; 
+  const API_KEY =  "6f942fb5337e646ce9bce228884815a9"; 
 
-  const fetchWeatherAndSuggest = async () => {
-    if (!city) {
-      setError(lang === "hi" ? "शहर नाम आवश्यक है।" : "City name is required.");
-      return;
-    }
-    setError("");
+  // 🌍 Auto detect location
+  const detectLocation = async () => {
     try {
-      const resp = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&units=metric&appid=${API_KEY}`
-      );
-      if (!resp.ok) throw new Error("Weather fetch failed");
-      const data = await resp.json();
-      // extract needed weather info
-      const temp = data.main.temp; // in Celsius
-      const humidity = data.main.humidity;
-      const rainfall = (data.weather[0].main === "Rain") ? 10 : 0; 
-      // Note: For real rainfall hours, use detailed forecast endpoints
-
-      setWeather({ temp, humidity, rainfall, desc: data.weather[0].description });
-
-      // Suggest crops whose thresholds match
-      const matches = CROPS.filter(crop =>
-        temp >= crop.minTemp &&
-        temp <= crop.maxTemp &&
-        humidity <= crop.idealHarvestHumidity + 10 && // allow small leeway
-        // rainfall between crop.minRain- some margin
-        rainfall >= crop.minRain * 0.2 && // some fraction
-        rainfall <= crop.maxRain + 20
-      );
-      setSuggested(matches);
+      const res = await fetch("https://ipapi.co/json/");
+      const data = await res.json();
+      if (data.city) {
+        setCity(data.city);
+        fetchWeather(data.city);
+      }
     } catch (err) {
       console.error(err);
-      setError(lang === "hi" ? "मौसम डेटा लाने में त्रुटि।" : "Error fetching weather data.");
+    }
+  };
+
+  useEffect(() => {
+    detectLocation();
+  }, []);
+
+  // 🌦 Fetch weather
+  const fetchWeather = async (searchCity = city) => {
+    if (!searchCity) return;
+
+    setLoading(true);
+    setError("");
+
+    try {
+      const currentRes = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${searchCity}&units=metric&appid=${API_KEY}`
+      );
+
+      const forecastRes = await fetch(
+        `https://api.openweathermap.org/data/2.5/forecast?q=${searchCity}&units=metric&appid=${API_KEY}`
+      );
+
+      if (!currentRes.ok || !forecastRes.ok) {
+        throw new Error("API Error");
+      }
+
+      const currentData = await currentRes.json();
+      const forecastData = await forecastRes.json();
+
+      const temp = currentData.main.temp;
+      const humidity = currentData.main.humidity;
+
+      setWeather({
+        temp,
+        humidity,
+        desc: currentData.weather[0].description,
+        wind: currentData.wind.speed
+      });
+
+      // Forecast (daily)
+      const daily = forecastData.list.filter((_, i) => i % 8 === 0);
+      setForecast(daily);
+
+      // 🌾 Crop suggestion
+      const matches = CROPS.map(crop => {
+      let score = 0;
+
+      if (temp >= crop.minTemp && temp <= crop.maxTemp) score += 2;
+      if (humidity <= crop.idealHarvestHumidity + 20) score += 1;
+
+      return { ...crop, score };
+    })
+.filter(c => c.score > 0)
+.sort((a, b) => b.score - a.score);
+
+      setSuggested(matches);
+
+    } catch (err) {
+      setError("❌ Failed to fetch weather data");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="page">
+    <div className="weather-page">
       <h2>{t.weatherTitle}</h2>
-      <div className="weather-input">
+
+      <div className="search-wrapper">
+      <div className="search-box">
+        <span className="search-icon">🔍</span>
+
         <input
           type="text"
           placeholder={t.enterCity}
           value={city}
           onChange={(e) => setCity(e.target.value)}
         />
-        <button onClick={fetchWeatherAndSuggest}>
-          {lang === "hi" ? "दर्ज करें" : "Submit"}
-        </button>
+
+        {city && (
+          <button className="clear-btn" onClick={() => setCity("")}>
+            ✖
+          </button>
+        )}
       </div>
 
+      <button className="search-btn" onClick={() => fetchWeather()}>
+        {lang === "hi" ? "खोजें" : "Search"}
+      </button>
+    </div>
+
+      {loading && <p>⏳ Loading...</p>}
       {error && <p className="error">{error}</p>}
 
+      {/* Weather */}
       {weather && (
-        <div className="weather-info">
-          <p>{lang === "hi" ? "तापमान" : "Temperature"}: {weather.temp}°C</p>
-          <p>{lang === "hi" ? "आद्रता" : "Humidity"}: {weather.humidity}%</p>
-          <p>{lang === "hi" ? "मौसम" : "Conditions"}: {weather.desc}</p>
+        <div className="weather-card">
+          <h3>🌤 {city}</h3>
+          <p>🌡 {weather.temp}°C</p>
+          <p>💧 {weather.humidity}%</p>
+          <p>🌬 {weather.wind} m/s</p>
+          <p>{weather.desc}</p>
         </div>
       )}
 
+      {/* Forecast */}
+      {forecast.length > 0 && (
+        <div className="forecast">
+          <h3>📅 5-Day Forecast</h3>
+          <div className="forecast-grid">
+            {forecast.map((f, i) => (
+              <div key={i} className="forecast-card">
+                <p>{new Date(f.dt_txt).toDateString()}</p>
+                <p>🌡 {f.main.temp}°C</p>
+                <p>{f.weather[0].main}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Crops */}
       {weather && (
         <div className="crop-suggestions">
           <h3>{t.suggestion}</h3>
+
           {suggested.length > 0 ? (
-            <ul>
-              {suggested.map((c, idx) => (
-                <li key={idx}>{c.name} ({c.hindi})</li>
+            <div className="crop-grid">
+              {suggested.map((c, i) => (
+                <div key={i} className="crop-card">
+                  🌾 {c.name} ({c.hindi})
+                </div>
               ))}
-            </ul>
+            </div>
           ) : (
             <p>{t.noSuggestion}</p>
           )}
@@ -712,15 +845,59 @@ function Schemes({ lang }) {
 
 function Footer() {
   return (
-    <footer className="footer">
-      <div>© {new Date().getFullYear()} FarmBridge — Empowering Indian farmers</div>
+    <footer className="footer-advanced">
+      <div className="footer-container">
+
+        {/* Brand Section */}
+        <div className="footer-section">
+          <h2>🌾 FarmBridge</h2>
+          <p>Empowering Indian farmers with technology, data & AI support.</p>
+        </div>
+
+        {/* Quick Links */}
+        <div className="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/market">Market Rates</a></li>
+            <li><a href="/weather">Weather</a></li>
+            <li><a href="/schemes">Schemes</a></li>
+          </ul>
+        </div>
+
+        {/* Resources */}
+        <div className="footer-section">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="https://pmkisan.gov.in/" target="_blank" rel="noreferrer">PM Kisan</a></li>
+            <li><a href="https://agmarknet.gov.in/" target="_blank" rel="noreferrer">Agmarknet</a></li>
+            <li><a href="https://pmfby.gov.in/" target="_blank" rel="noreferrer">Crop Insurance</a></li>
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div className="footer-section">
+          <h3>Contact</h3>
+          <p>📞 1800-180-1551</p>
+          <p>📧 support@farmbridge.in</p>
+          <p>📍 India</p>
+        </div>
+
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="footer-bottom">
+        © {new Date().getFullYear()} FarmBridge | Made for Farmers 🇮🇳
+      </div>
     </footer>
   );
 }
 
 export default function App() {
   const [lang, setLang] = useState('hi');
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(
+  localStorage.getItem("auth") === "true"
+  );
 
   const handleLogin = (userData) => {
     setIsAuthenticated(true);
